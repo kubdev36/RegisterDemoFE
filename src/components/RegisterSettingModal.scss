@@ -1,0 +1,159 @@
+$color-primary: #0a1d6b;
+$color-white: #ffffff;
+$color-text-main: #555555;
+$color-text-bold: #333333;
+$color-border-light: #e0e0e0;
+
+.RegisterSettingModal {
+    &_Overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    &_Container {
+        background-color: $color-white;
+        border-radius: 8px;
+        min-width: 450px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        padding: 0;
+    }
+
+    &_Header {
+        background-color: $color-primary;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h3 {
+            margin: 0;
+            color: $color-white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .close-icon {
+            cursor: pointer;
+            color: $color-white;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+
+            &:hover {
+                transform: rotate(90deg);
+                opacity: 0.8;
+            }
+        }
+    }
+
+    &_Body {
+        padding: 30px 20px;
+        border-bottom: 1px solid $color-border-light;
+        color: $color-text-main;
+        font-size: 15px;
+
+        strong, b {
+            color: $color-text-bold;
+            margin-left: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid $color-border-light;
+            border-radius: 4px;
+            margin-bottom: 10px;
+
+            &:disabled {
+                background-color: #f5f5f5;
+            }
+        }
+
+        textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+    }
+
+    &_Footer {
+        padding: 15px 20px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+
+        button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+
+            &.confirm {
+                background-color: $color-primary;
+                color: $color-white;
+
+                &:hover {
+                    background-color: lighten($color-primary, 5%);
+                    box-shadow: 0 2px 8px rgba(10, 29, 107, 0.3);
+                }
+            }
+
+            &.cancel {
+                background-color: #f0f0f0;
+                color: #666;
+                &:hover { background-color: #e5e5e5; }
+            }
+
+            &.delete {
+                background-color: $color-primary;
+                color: white;
+            }
+        }
+    }
+
+    &_TransparentOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1000;
+    }
+
+    &_Popup {
+        position: fixed;
+        background-color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        border: 1px solid #eee;
+        min-width: 80px;
+        justify-content: center;
+
+        span {
+            color: #000;
+            font-weight: 500;
+            font-size: 14px;
+        }
+    }
+}
